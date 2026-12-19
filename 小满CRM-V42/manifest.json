@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "询盘自动填写小满CRM",
+  "version": "3.3.0",
+  "description": "Facebook和Instagram询盘自动录入小满CRM",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "自动填写小满CRM"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自动填写小满CRM</title>
+<style>
+*{box-sizing:border-box}
+body{
+  width:390px;
+  padding:14px;
+  margin:0;
+  font-family:Arial,"Microsoft YaHei",sans-serif;
+  color:#222;
+}
+h3{font-size:17px;margin:0 0 13px}
+.group{margin-bottom:11px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+input,select,textarea{
+  width:100%;
+  padding:9px;
+  border:1px solid #d5d5d5;
+  border-radius:6px;
+  background:#fff;
+  font-size:12px;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:#1877f2}
+select{margin-top:5px}
+textarea{
+  min-height:155px;
+  resize:vertical;
+  line-height:1.55;
+}
+button{
+  border:0;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:bold;
+}
+button:disabled{opacity:.55;cursor:wait}
+.actions{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+#clear{
+  flex:0 0 100px;
+  padding:10px;
+  background:#f1f2f4;
+  color:#444;
+}
+#fill{
+  flex:1;
+  padding:12px;
+  background:#1877f2;
+  color:white;
+  font-size:14px;
+}
+#status{
+  margin-top:10px;
+  padding:9px;
+  border-radius:6px;
+  background:#f3f4f6;
+  font-size:11px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  word-break:break-word;
+  max-height:190px;
+  overflow:auto;
+}
+.hint{font-size:10px;color:#888;margin-top:5px}
+.settings-panel{margin:14px 0;padding:11px;border:1px solid #e2e5e9;border-radius:8px;background:#fafbfc}
+.settings-panel summary{font-size:13px;font-weight:700;cursor:pointer;outline:none}
+.settings-panel .manage-hint{font-size:11px;color:#777;line-height:1.5;margin:9px 0}
+.option-editor{margin:10px 0}
+.option-editor label{margin-bottom:5px}
+.option-editor textarea{min-height:75px;max-height:180px;font-family:Arial,"Microsoft YaHei",sans-serif}
+#saveOptions{width:100%;padding:10px;background:#16834a;color:#fff;margin-top:5px}
+</style>
+</head>
+<body>
+
+<h3>询盘自动填写小满 CRM</h3>
+
+<!-- 原始询盘放在最上面 -->
+<div class="group">
+  <label for="rawForm">原始询盘表单（直接粘贴）</label>
+  <textarea id="rawForm" placeholder="在这里粘贴 Facebook / Instagram 完整询盘内容……"></textarea>
+
+  <div class="actions">
+    <button id="clear" type="button">清空表单</button>
+    <button id="fill" type="button">自动填写小满 CRM</button>
+  </div>
+
+  <div class="hint">清空只删除当前询盘内容，不会清除下方选项设置。</div>
+</div>
+
+<div class="group">
+  <label for="customerSourceSearch">客户来源</label>
+  <input id="customerSourceSearch" placeholder="搜索客户来源...">
+  <select id="customerSource"></select>
+</div>
+
+<div class="group">
+  <label for="platformChannelSearch">平台渠道</label>
+  <input id="platformChannelSearch" placeholder="搜索平台渠道...">
+  <select id="platformChannel"></select>
+</div>
+
+<div class="group">
+  <label for="operatorSearch">运营人员</label>
+  <input id="operatorSearch" placeholder="搜索运营人员...">
+  <select id="operator"></select>
+</div>
+
+<div class="group">
+  <label for="inquiryProductSearch">询盘产品</label>
+  <input id="inquiryProductSearch" placeholder="搜索询盘产品...">
+  <select id="inquiryProduct"></select>
+</div>
+
+<details class="settings-panel">
+  <summary>自定义四项下拉选项（添加 / 修改 / 删除）</summary>
+  <div class="manage-hint">每行填写一个选项。新增：添加一行；修改：直接改文字；删除：删掉对应一行。点击保存后立即更新下拉菜单，并保存在本地。</div>
+
+  <div class="option-editor">
+    <label for="customerSourceOptionsEditor">客户来源选项</label>
+    <textarea id="customerSourceOptionsEditor" spellcheck="false"></textarea>
+  </div>
+
+  <div class="option-editor">
+    <label for="platformChannelOptionsEditor">平台渠道选项</label>
+    <textarea id="platformChannelOptionsEditor" spellcheck="false"></textarea>
+  </div>
+
+  <div class="option-editor">
+    <label for="operatorOptionsEditor">运营人员选项</label>
+    <textarea id="operatorOptionsEditor" spellcheck="false"></textarea>
+  </div>
+
+  <div class="option-editor">
+    <label for="inquiryProductOptionsEditor">询盘产品选项</label>
+    <textarea id="inquiryProductOptionsEditor" spellcheck="false"></textarea>
+  </div>
+
+  <button id="saveOptions" type="button">保存四组选项</button>
+</details>
+
+<div id="status">请粘贴询盘内容，然后点击自动填写。</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
